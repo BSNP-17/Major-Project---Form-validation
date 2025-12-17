@@ -321,7 +321,7 @@ form.addEventListener('submit', function(e) {
         // Clear any error messages
         document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
         
-        // Show celebration popup
+        // Show celebration popup (smooth & instant)
         const overlay = document.getElementById('successOverlay');
         const popup = document.getElementById('successMessage');
         
@@ -347,21 +347,61 @@ form.addEventListener('submit', function(e) {
     }
 });
 
-// 🔄 Reset button - clear everything
+// 🔄 Reset button - COMPLETE clean slate
 document.getElementById('resetBtn').addEventListener('click', function() {
-    // Hide all error messages
-    Object.values(errorMessages).forEach(errorBox => {
+    console.log('🧹 Clearing form completely...');
+    
+    // 1️⃣ Reset ALL form fields to empty
+    form.reset();
+    
+    // 2️⃣ Hide ALL error messages
+    document.querySelectorAll('.error-message').forEach(errorBox => {
         errorBox.classList.remove('show');
+        errorBox.textContent = '';
     });
-
-    // Reset field styling
+    
+    // 3️⃣ Reset ALL field styling (remove valid/invalid)
     [fullNameField, emailField, phoneField, passwordField, confirmPasswordField].forEach(field => {
         field.classList.remove('is-valid', 'is-invalid');
     });
-
-    // Hide success popup
-    successPopup.classList.remove('show');
-
-    // Hide password strength indicators
+    
+    // 4️⃣ Reset character counters to 0
+    document.getElementById('fullNameCount').textContent = '0';
+    document.getElementById('passwordCount').textContent = '0';
+    
+    // 5️⃣ Hide ALL password suggestions & strength bars
+    document.getElementById('strengthBars').classList.remove('show');
     document.getElementById('passwordStrength').classList.remove('show');
+    document.getElementById('passwordRequirements').classList.remove('show');
+    
+    // 6️⃣ Reset ALL password checklist items
+    ['length', 'upper', 'lower', 'number'].forEach(req => {
+        const item = document.getElementById(`req-${req}`);
+        if (item) {
+            item.classList.remove('met');
+        }
+    });
+    
+    // 7️⃣ Hide checkmarks
+    document.querySelectorAll('.field-checkmark').forEach(checkmark => {
+        checkmark.style.display = 'none';
+    });
+    
+    // 8️⃣ Reset password toggle icons
+    showPasswordBtn.textContent = '👁️';
+    showConfirmPasswordBtn.textContent = '👁️';
+    passwordField.type = 'password';
+    confirmPasswordField.type = 'password';
+    
+    // 9️⃣ RESET PROGRESS BAR to 0%
+    const progressBar = document.getElementById('progressBar');
+    progressBar.style.width = '0%';
+    
+    // 1️⃣0️⃣ Hide success popup
+    const overlay = document.getElementById('successOverlay');
+    const popup = document.getElementById('successMessage');
+    overlay.classList.remove('show');
+    popup.classList.remove('show');
+    
+    console.log('✅ Form completely reset!');
 });
