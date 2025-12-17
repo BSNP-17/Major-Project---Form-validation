@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Success message overlay -->
+    <div class="success-message-overlay" id="successOverlay"></div>
+
+    <div class="container-form">
+        <!-- Success message that appears after successful submission -->
+        <div class="success-message" id="successMessage">
+            <div style="font-size: 60px; margin-bottom: 20px; display: block;">✨</div>
+            <h2 style="margin: 0 0 15px 0; font-size: 28px; font-weight: 700; color: #006B56; letter-spacing: 0.5px;">Success!</h2>
+            <p style="margin: 0 0 10px 0; font-size: 16px; color: #2d7a6a; font-weight: 500;">Form submitted successfully!</p>
+            <p style="margin: 10px 0 0 0; font-size: 15px; color: #5a9b91; font-weight: 500;">All validations passed 🎉</p>
+        </div>
+
+        <!-- Main form element with onSubmit listener -->
+        <div class="form-header">
+            <h1>Registration Form</h1>
+            <p>Please fill in all fields to create your account</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-label">Form Progress</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form id="validationForm" novalidate>
+            <!-- Full Name Field -->
+            <div class="form-group">
+                <label for="fullName">
+                    Full Name <span style="color: #e74c3c;">*</span>
+                    <span class="field-tooltip">At least 5 characters, no numbers</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    placeholder="Enter your full name" 
+                    maxlength="50"
+                    required
+                >
+                <span class="field-checkmark">✓</span>
+                <span class="field-counter"><span id="fullNameCount">0</span>/50</span>
+                <div class="error-message" id="fullNameError"></div>
+            </div>
+
+            <!-- Email ID Field -->
+            <div class="form-group">
+                <label for="email">Email ID <span style="color: #e74c3c;">*</span></label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="Enter your email address" 
+                    required
+                >
+                <div class="error-message" id="emailError"></div>
+            </div>
+
+            <!-- Phone Number Field -->
+            <div class="form-group">
+                <label for="phone">Phone Number <span style="color: #e74c3c;">*</span></label>
+                <input 
+                    type="text" 
+                    id="phone" 
+                    placeholder="Enter 10-digit phone number" 
+                    maxlength="10"
+                    required
+                >
+                <div class="error-message" id="phoneError"></div>
+            </div>
+
+            <!-- Password Field with toggle visibility -->
+            <div class="form-group password-toggle">
+                <label for="password">
+                    Password <span style="color: #e74c3c;">*</span>
+                    <span class="field-tooltip">Min 8 chars, avoid "password"</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="Enter a strong password" 
+                    maxlength="50"
+                    required
+                >
+                <button type="button" class="toggle-btn" id="togglePassword">👁️</button>
+                <span class="field-checkmark">✓</span>
+                <span class="field-counter"><span id="passwordCount">0</span>/50</span>
+                <div class="strength-bar-container" id="strengthBars">
+                    <div class="strength-bar"></div>
+                    <div class="strength-bar"></div>
+                    <div class="strength-bar"></div>
+                </div>
+                <div class="password-strength" id="passwordStrength"></div>
+                <div class="password-requirements" id="passwordRequirements">
+                    <div class="requirement-item" id="req-length">
+                        <span class="requirement-icon">✓</span>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement-item" id="req-upper">
+                        <span class="requirement-icon">✓</span>
+                        <span>One uppercase letter</span>
+                    </div>
+                    <div class="requirement-item" id="req-lower">
+                        <span class="requirement-icon">✓</span>
+                        <span>One lowercase letter</span>
+                    </div>
+                    <div class="requirement-item" id="req-number">
+                        <span class="requirement-icon">✓</span>
+                        <span>One number (0-9)</span>
+                    </div>
+                </div>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-group password-toggle">
+                <label for="confirmPassword">Confirm Password <span style="color: #e74c3c;">*</span></label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    placeholder="Re-enter your password" 
+                    required
+                >
+                <button type="button" class="toggle-btn" id="toggleConfirmPassword">👁️</button>
+                <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+
+            <!-- Submit and Reset Buttons -->
+            <button type="submit" class="btn-submit" id="submitBtn">Create Account</button>
+            <button type="reset" class="btn-reset" id="resetBtn">Clear Form</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
